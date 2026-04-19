@@ -1,0 +1,88 @@
+{
+  "theme": "LIGHT",
+  "archetype": "4 (Swiss & High-Contrast - Editorial Variant)",
+  "color_palette": {
+    "background_primary": "#FFFFFF",
+    "background_secondary": "#F9FAFB",
+    "background_tertiary": "#F3F4F6",
+    "text_primary": "#0A0A0A",
+    "text_secondary": "#4B5563",
+    "text_accent": "#002FA7",
+    "primary": "#002FA7",
+    "primary_hover": "#001F70",
+    "accent": "#FF3B30",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "border": "#E5E7EB"
+  },
+  "typography": {
+    "font_heading": "Cormorant Garamond, serif",
+    "font_body": "IBM Plex Sans, sans-serif",
+    "font_mono": "IBM Plex Mono, monospace",
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl tracking-tighter leading-none font-medium text-text_primary",
+      "h2": "text-3xl sm:text-4xl tracking-tight leading-tight text-text_primary",
+      "h3": "text-xl sm:text-2xl tracking-tight text-text_primary",
+      "body": "text-base leading-relaxed text-text_secondary",
+      "label": "text-xs uppercase tracking-[0.2em] font-mono text-text_secondary"
+    }
+  },
+  "spacing_and_layout": {
+    "container_padding": "p-8 md:p-12 lg:p-16",
+    "grid_strategy": "Control Room grid for dashboard (dense, scanable), Swiss Grid for landing (asymmetric, tension)",
+    "bento_gaps": "gap-8",
+    "card_padding": "p-6 md:p-8",
+    "radius": "rounded-sm",
+    "alignment": "Strong left-alignment for text and inputs. Avoid center-everything."
+  },
+  "surface_styles": {
+    "cards": "bg-white border border-gray-200 shadow-[0_4px_24px_rgba(0,0,0,0.02)]",
+    "header": "bg-white/80 backdrop-blur-xl border-b border-gray-100",
+    "inputs": "bg-gray-50 border border-gray-200 focus:border-[#002FA7] focus:ring-1 focus:ring-[#002FA7] transition-all",
+    "hero_overlay": "bg-white/40 backdrop-blur-sm"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#002FA7] text-white rounded-none px-8 py-3 font-mono text-sm tracking-widest uppercase transition-all duration-300 hover:bg-[#001F70] hover:-translate-y-0.5",
+      "secondary": "bg-white text-[#0A0A0A] border border-[#0A0A0A] rounded-none px-8 py-3 font-mono text-sm tracking-widest uppercase transition-all duration-300 hover:bg-gray-50 hover:-translate-y-0.5"
+    },
+    "tags": "px-3 py-1 bg-[#F3F4F6] text-[#4B5563] text-xs font-mono uppercase tracking-wider rounded-sm",
+    "quiz_options": "w-full text-left p-4 border border-gray-200 rounded-sm hover:border-[#002FA7] hover:bg-[#F9FAFB] transition-all group"
+  },
+  "animations": {
+    "hover": "transition-all duration-300 ease-out",
+    "entrance": "animate-in fade-in slide-in-from-bottom-4 duration-500",
+    "marquee": "Use react-fast-marquee for an elegant, slow-moving 'Editorial Ribbon' of words/definitions across the landing page."
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "style": "Duotone weight for a high-end, editorial look",
+    "installation": "yarn add @phosphor-icons/react"
+  },
+  "media_urls": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1737276745810-ce753d468a34?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwcGFwZXIlMjB0ZXh0dXJlJTIwbGlnaHR8ZW58MHx8fHwxNzc2NTY5NDY5fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Minimalist paper texture for soft landing page hero background"
+    },
+    "dictionary_accent": {
+      "url": "https://images.pexels.com/photos/159581/dictionary-reference-book-learning-meaning-159581.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Close up of dictionary page for editorial accents and 'Word of the day' visual breakers"
+    },
+    "auth_background": {
+      "url": "https://images.pexels.com/photos/3494806/pexels-photo-3494806.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Modern library interior for authentication pages (login/signup) split-screen backgrounds"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Design Identity: Combine 'Swiss Brutalist' strict grids and lack of border-radius with 'Editorial' typography (Cormorant Garamond) to evoke an authoritative yet elegant dictionary feel.",
+    "Marketing Pages (Landing): Build using Pure HTML + Tailwind CSS. Emphasize asymmetry, overlapping elements, and generous white space. Do not use generic Shadcn cards here.",
+    "App Pages (Dashboard, Quiz, Progress): Heavily customize Shadcn components. Strip away the standard 'Vercel look' by applying rounded-sm or rounded-none, and using strict monochrome styling with Klein Blue (#002FA7) strictly reserved for primary CTAs and active states.",
+    "Typography Rule: NEVER use standard sans-serif (Inter, Roboto) for headings. Headings and the 'Word of the Day' MUST use Cormorant Garamond.",
+    "Layout Alignment: Avoid centering text or components. Default to strong left-alignment to create an objective, editorial layout structure.",
+    "Testing: Add 'data-testid' to ALL interactive elements (buttons, inputs, quiz options) to ensure robust automated testing.",
+    "Color Contrast: Never use pure #000000 or #808080. Use the provided tinted grayscale palette.",
+    "Dependencies: Use react-fast-marquee for the editorial ribbon on the landing page, and @phosphor-icons/react for icons.",
+    "Backend Integration: The backend (FastAPI) must handle scheduled daily word rotation, quiz generation, and tracking user streaks in MongoDB. The frontend should display these clearly.",
+    "Authentication: Implement JWT-based auth via FastAPI with clear, minimalist login/signup views."
+  ]
+}
