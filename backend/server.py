@@ -46,9 +46,19 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+def _get_allowed_origins() -> list:
+    origins = {"http://localhost:3000"}
+    for key in ("FRONTEND_URL", "APP_URL", "CORS_ORIGINS"):
+        val = os.environ.get(key, "")
+        for o in val.split(","):
+            o = o.strip()
+            if o:
+                origins.add(o)
+    return list(origins)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[os.environ.get("FRONTEND_URL", "http://localhost:3000")],
+    allow_origins=_get_allowed_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -179,9 +189,13 @@ def create_refresh_token(user_id: str) -> str:
         JWT_SECRET, algorithm=JWT_ALGORITHM
     )
 
+IS_HTTPS = os.environ.get("APP_URL", "").startswith("https")
+
 def set_auth_cookies(response: Response, access_token: str, refresh_token: str):
-    response.set_cookie("access_token", access_token, httponly=True, secure=False, samesite="lax", max_age=86400, path="/")
-    response.set_cookie("refresh_token", refresh_token, httponly=True, secure=False, samesite="lax", max_age=2592000, path="/")
+    secure = IS_HTTPS
+    samesite = "none" if IS_HTTPS else "lax"
+    response.set_cookie("access_token", access_token, httponly=True, secure=secure, samesite=samesite, max_age=86400, path="/")
+    response.set_cookie("refresh_token", refresh_token, httponly=True, secure=secure, samesite=samesite, max_age=2592000, path="/")
 
 async def get_current_user(request: Request) -> dict:
     token = request.cookies.get("access_token")
@@ -342,8 +356,10 @@ async def login(body: LoginRequest, response: Response, request: Request):
 
 @app.post("/api/auth/logout")
 async def logout(response: Response):
-    response.delete_cookie("access_token", path="/")
-    response.delete_cookie("refresh_token", path="/")
+    secure = IS_HTTPS
+    samesite = "none" if IS_HTTPS else "lax"
+    response.delete_cookie("access_token", path="/", secure=secure, samesite=samesite)
+    response.delete_cookie("refresh_token", path="/", secure=secure, samesite=samesite)
     return {"message": "Logged out"}
 
 @app.get("/api/auth/me")
