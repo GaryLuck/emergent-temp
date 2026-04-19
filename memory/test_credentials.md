@@ -5,6 +5,11 @@
 - Password: admin123
 - Role: admin
 
+## Test User (created by testing agent)
+- Email: TEST_user_vocab@example.com
+- Password: TestPass123!
+- Role: user
+
 ## Auth Endpoints
 - POST /api/auth/register
 - POST /api/auth/login

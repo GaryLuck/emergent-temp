@@ -220,12 +220,11 @@ async def seed_admin():
         })
         admin_id = str(result.inserted_id)
         try:
-            await DB.user_streaks.insert_one({
-                "user_id": admin_id,
-                "current_streak": 0,
-                "longest_streak": 0,
-                "last_active_date": None
-            })
+            await DB.user_streaks.update_one(
+                {"user_id": admin_id},
+                {"$setOnInsert": {"user_id": admin_id, "current_streak": 0, "longest_streak": 0, "last_active_date": None}},
+                upsert=True
+            )
         except Exception:
             pass
     elif not verify_password(admin_password, existing.get("password_hash", "")):
